@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="container">
+  <h1>Comparison Result</h1>
+  <p class="subtitle">Context: {{ context }}</p>
+
+  <div class="card">
+    <p><strong>Compatibility Score:</strong> {{ result.final_score }}</p>
+    <p><strong>Fit Band:</strong> {{ result.fit_band }}</p>
+    <p>{{ result.summary }}</p>
+  </div>
+
+  <div class="card">
+    <h2>Strengths</h2>
+    <ul>{% for item in result.strengths %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div>
+
+  <div class="card">
+    <h2>Friction</h2>
+    <ul>{% for item in result.friction %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div>
+
+  <div class="card">
+    <h2>Advice</h2>
+    <ul>{% for item in result.advice %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div>
+
+  <p><a class="button secondary" href="/compare">Back</a></p>
+</div>
+</body>
+</html>

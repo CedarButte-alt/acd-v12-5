@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>{{ title }}</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="container">
+
+<h1>Adaptive Core Dynamics</h1>
+<p class="subtitle">Version 12.5 · Executive Report</p>
+
+<div class="card">
+  <h2>Core Identity</h2>
+  <p class="headline">{{ result.core_profile.primary_archetype }}</p>
+  <p><strong>Core Signature:</strong> {{ result.core_profile.core_signature }}</p>
+  <p>{{ result.core_profile.summary }}</p>
+</div>
+
+<div class="card">
+  <h2>Adaptive Identity / Protection Layer</h2>
+  <p class="headline">{{ result.adaptive_profile.primary_adaptive_archetype }}</p>
+  <p>{{ result.adaptive_profile.interpretation }}</p>
+  <p><strong>Core vs Adaptive Distance:</strong> {{ result.adaptive_profile.core_adaptive_distance }}</p>
+</div>
+
+<div class="card">
+  <h2>Core Axis Structure</h2>
+  {% for key, value in result.core_profile.axes.items() %}
+    <div class="bar-row">
+      <div class="bar-label">{{ key.replace('_', ' ').title() }}</div>
+      <div class="bar-track"><div class="bar-fill" style="width: {{ value }}%;"></div></div>
+      <div class="bar-value">{{ value }}</div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2>Adaptive Layer Metrics</h2>
+  {% for key, value in result.adaptive_profile.items() %}
+    {% if key not in ["interpretation", "primary_adaptive_archetype"] %}
+      <div class="bar-row">
+        <div class="bar-label">{{ key.replace('_', ' ').title() }}</div>
+        <div class="bar-track"><div class="bar-fill alt" style="width: {{ value }}%;"></div></div>
+        <div class="bar-value">{{ value }}</div>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2>MBTI-Style Bridge</h2>
+  <p><strong>Type Resonance:</strong> {{ result.mbti_bridge.type_guess }}</p>
+  <p>{{ result.mbti_bridge.note }}</p>
+  <div class="two-col">
+    {% for key, value in result.mbti_bridge.dimensions.items() %}
+      <div><strong>{{ key }}:</strong> {{ value }}</div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>Big Five-Style Bridge</h2>
+  <p>{{ result.big5_bridge.note }}</p>
+  {% for key, value in result.big5_bridge.traits.items() %}
+    <div class="bar-row">
+      <div class="bar-label">{{ key }}</div>
+      <div class="bar-track"><div class="bar-fill alt2" style="width: {{ value }}%;"></div></div>
+      <div class="bar-value">{{ value }}</div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2>Protective Pattern / Trauma-Shaped Tendency Layer</h2>
+  <p class="note">{{ result.protective_patterns_note }}</p>
+  {% for item in result.protective_patterns %}
+    <div class="mini-card">
+      <p><strong>{{ item.name }}</strong></p>
+      <p>{{ item.description }}</p>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2>Behavior Across Domains</h2>
+  <p><strong>Leadership:</strong> {{ result.domain_analysis.leadership }}</p>
+  <p><strong>Romance:</strong> {{ result.domain_analysis.romance }}</p>
+  <p><strong>Friendship:</strong> {{ result.domain_analysis.friendship }}</p>
+  <p><strong>Parental:</strong> {{ result.domain_analysis.parental }}</p>
+</div>
+
+<div class="card">
+  <div class="columns">
+    <div>
+      <h2>Strengths</h2>
+      <ul>{% for item in result.strengths %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h2>Watch-Outs</h2>
+      <ul>{% for item in result.watch_outs %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Profile Data</h2>
+  <p>Copy this JSON into the comparison page.</p>
+  <button class="button secondary" onclick="copyJSON()">Copy JSON</button>
+  <textarea id="jsonData">{{ result_json }}</textarea>
+</div>
+
+<p>
+  <a class="button secondary" href="/">Home</a>
+  <a class="button" href="/compare">Compare Profiles</a>
+</p>
+
+</div>
+
+<script>
+function copyJSON() {
+  let t = document.getElementById("jsonData");
+  t.select();
+  t.setSelectionRange(0, 999999);
+  document.execCommand("copy");
+  alert("Copied");
+}
+</script>
+
+</body>
+</html>

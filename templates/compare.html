@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="container">
+  <h1>Compare Two Profiles</h1>
+  <p class="subtitle">Paste the JSON from two Version 12.5 reports</p>
+  <form action="/compare" method="post">
+    <div class="card question-card">
+      <label for="profile1"><strong>Profile 1 JSON</strong></label>
+      <textarea id="profile1" name="profile1" rows="14"></textarea>
+    </div>
+    <div class="card question-card">
+      <label for="profile2"><strong>Profile 2 JSON</strong></label>
+      <textarea id="profile2" name="profile2" rows="14"></textarea>
+    </div>
+    <div class="card question-card">
+      <label for="context"><strong>Context</strong></label>
+      <select id="context" name="context">
+        <option value="general">General</option>
+        <option value="romance">Romance</option>
+        <option value="friendship">Friendship</option>
+        <option value="leadership">Leadership</option>
+      </select>
+    </div>
+    <p><button class="button" type="submit">Run Comparison</button></p>
+  </form>
+  <p><a class="button secondary" href="/">Home</a></p>
+</div>
+</body>
+</html>

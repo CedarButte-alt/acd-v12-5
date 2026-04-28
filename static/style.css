@@ -1,0 +1,32 @@
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f7fb;color:#20242b;margin:0}
+.container{max-width:960px;margin:0 auto;padding:32px 20px}
+.subtitle{color:#5d6470;margin-top:-8px;margin-bottom:22px}
+.hero{border-left:4px solid #153e75}
+.card{background:#fff;border:1px solid #dde3ee;border-radius:12px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.mini-card{background:#fafbfd;border:1px solid #e6ebf3;border-radius:10px;padding:12px 14px;margin:12px 0}
+.question-card{padding-bottom:14px}
+.question-text{margin-top:0}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.scale{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.scale-option{display:flex;align-items:center;gap:6px;background:#f7f9fc;padding:6px 10px;border-radius:999px;border:1px solid #dbe3f0}
+label{display:block;margin-bottom:8px}
+select,textarea{width:100%;padding:10px;border:1px solid #cfd7e5;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:180px}
+.button{display:inline-block;background:#153e75;color:#fff;text-decoration:none;border:none;border-radius:9px;padding:10px 16px;cursor:pointer}
+.button.secondary{background:#697586}
+ul{padding-left:22px}
+.bar-row{display:grid;grid-template-columns:220px 1fr 70px;gap:12px;align-items:center;margin:10px 0}
+.bar-label{font-size:14px}
+.bar-track{background:#e8edf6;height:12px;border-radius:999px;overflow:hidden}
+.bar-fill{background:#153e75;height:12px;border-radius:999px}
+.bar-fill.alt{background:#5377b9}
+.bar-fill.alt2{background:#7b5cc9}
+.bar-value{text-align:right;font-size:14px;color:#4b5563}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.headline{font-size:28px;margin:0 0 8px 0}
+.note{color:#6b7280}
+@media (max-width:800px){
+  .bar-row{grid-template-columns:1fr;gap:6px}
+  .two-col,.columns{grid-template-columns:1fr}
+}
